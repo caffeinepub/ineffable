@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Font Faces ──────────────────────────────────────── */
+@font-face {
+  font-family: "Parisienne";
+  src: url("/assets/fonts/Parisienne.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BricolageGrotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── OKLCH Design Tokens ─────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    --background: 0.96 0.018 80;
+    --foreground: 0.145 0.0 0;
+    --card: 1.0 0.0 0;
+    --card-foreground: 0.145 0.0 0;
+    --popover: 1.0 0.0 0;
+    --popover-foreground: 0.145 0.0 0;
+    --primary: 0.693 0.12 10;
+    --primary-foreground: 1.0 0.0 0;
+    --secondary: 0.94 0.03 10;
+    --secondary-foreground: 0.2 0.0 0;
+    --muted: 0.952 0.01 80;
+    --muted-foreground: 0.54 0.0 0;
+    --accent: 0.93 0.032 218;
+    --accent-foreground: 0.145 0.0 0;
+    --destructive: 0.577 0.245 27;
+    --destructive-foreground: 0.985 0.0 0;
+    --border: 0.9 0.015 80;
+    --input: 0.9 0.015 80;
+    --ring: 0.693 0.12 10;
+    --chart-1: 0.693 0.12 10;
+    --chart-2: 0.882 0.052 218;
+    --chart-3: 0.862 0.054 8;
+    --chart-4: 0.828 0.189 84;
+    --chart-5: 0.769 0.188 70;
+    --sidebar: 0.985 0.0 0;
+    --sidebar-foreground: 0.145 0.0 0;
+    --sidebar-primary: 0.693 0.12 10;
+    --sidebar-primary-foreground: 1.0 0.0 0;
+    --sidebar-accent: 0.94 0.03 10;
+    --sidebar-accent-foreground: 0.145 0.0 0;
+    --sidebar-border: 0.9 0.015 80;
+    --sidebar-ring: 0.693 0.12 10;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "BricolageGrotesque", sans-serif;
+  }
+}
+
+/* ── Utility Classes ─────────────────────────────────── */
+.app-bg {
+  background-color: oklch(0.954 0.006 85);
+}
+
+.hero-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(0.862 0.054 8) 0%,
+    oklch(0.891 0.048 12) 40%,
+    oklch(0.882 0.052 218) 100%
+  );
+}
+
+.miss-you-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(0.862 0.054 8) 0%,
+    oklch(0.891 0.038 12) 100%
+  );
+}
+
+.font-script {
+  font-family: "Parisienne", cursive;
+}
+
+.font-heading {
+  font-family: "BricolageGrotesque", sans-serif;
+}
+
+.polaroid-card {
+  background: white;
+  padding: 12px 12px 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow
+    0.25s ease;
+}
+
+.polaroid-card:hover {
+  transform: translateY(-6px) rotate(1deg) scale(1.02);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+/* ── Keyframe Animations ─────────────────────────────── */
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.28);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+  75% {
+    transform: scale(1.22);
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    opacity: 0.4;
+    transform: scale(1.4) rotate(45deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(0.8) rotate(90deg);
+  }
+  75% {
+    opacity: 0.6;
+    transform: scale(1.2) rotate(135deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Animation Utility Classes ───────────────────────── */
+.animate-heartbeat {
+  animation: heartbeat 0.6s ease-in-out;
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float-gentle 3s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2.5s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    oklch(0.693 0.12 10),
+    oklch(0.78 0.08 340),
+    oklch(0.72 0.1 218),
+    oklch(0.693 0.12 10)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
